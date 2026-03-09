@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Alert: System Locked</title>
+    <style>
+        body {
+            background-color: #050000;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+            cursor: pointer;
+        }
+        .container {
+            width: 100%;
+            max-width: 450px;
+            border: 3px solid #ff0000;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.95);
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.8);
+        }
+        h2 { color: #ff0000; font-size: 28px; text-shadow: 0 0 15px red; margin: 0 0 15px 0; font-weight: 900; }
+        .device-info {
+            background: #111;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ff0000;
+            font-size: 15px;
+            color: #00ff00;
+        }
+        .timer-box {
+            font-size: 55px;
+            color: #ff0000;
+            font-weight: bold;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 15px red;
+        }
+        .payment-amount {
+            font-size: 26px;
+            color: #ffff00;
+            background: rgba(255, 255, 0, 0.1);
+            border: 1px solid #ffff00;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .main-msg {
+            color: #eee;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        .highlight { color: #ff0000; font-weight: bold; text-decoration: underline; }
+        .payment-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 8px solid #ff0000;
+            transition: 0.3s;
+        }
+        .payment-card:hover { background: #222; }
+        .num { font-size: 22px; font-weight: bold; color: #00ff00; margin: 0; }
+        .copy-btn {
+            background: #ff0000;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 10px red;
+        }
+        .urgent-note {
+            font-size: 13px;
+            color: #ffff00;
+            margin-top: 20px;
+            font-style: italic;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body onclick="playSnd()" ontouchstart="playSnd()">
+
+    <audio id="hackerSnd" loop preload="auto">
+        <source src="a.mp3" type="audio/mpeg">
+    </audio>
+
+<div class="container">
+    <h2>SYSTEM REJECTED</h2>
+
+    <div class="device-info">
+        <b>Model:</b> Infinix 60i <br>
+        <b>Location:</b> Kuala Lumpur, Malaysia
+    </div>
+
+    <div class="timer-box" id="timer">60:00</div>
+
+    <div class="payment-amount">
+        পেমেন্ট অ্যামাউন্ট: ১০৬৭ টাকা
+    </div>
+
+    <div class="main-msg">
+        আপনার ফোনটির লক খোলার নির্ধারিত সময় পার হয়ে যাওয়ায় সিস্টেম থেকে আপনাকে <span class="highlight">রিজেক্ট</span> করা হয়েছে। এখন এটি সাধারণ উপায়ে খোলা সম্ভব নয়। ডিভাইসটি পুনরায় সচল করতে হলে পরবর্তী <span class="highlight">১ ঘণ্টার</span> মধ্যে উপরের পরিমাণ টাকা পেমেন্ট করতে হবে। পেমেন্ট পাওয়ার সাথে সাথে আপনার ফোনটি অটোমেটিক আনলক হয়ে যাবে।
+    </div>
+
+    <div class="payment-card">
+        <div style="text-align: left;">
+            <small style="color:#aaa">BKash (Personal)</small>
+            <p class="num">01600987232</p>
+        </div>
+        <button class="copy-btn" onclick="copyNum('01600987232')">COPY</button>
+    </div>
+
+    <div class="payment-card">
+        <div style="text-align: left;">
+            <small style="color:#aaa">Nagad (Personal)</small>
+            <p class="num">01600987232</p>
+        </div>
+        <button class="copy-btn" onclick="copyNum('01600987232')">COPY</button>
+    </div>
+
+    <div class="urgent-note">
+        পেমেন্ট সফল হওয়ার ১০ সেকেন্ডের মধ্যে আপনার ডিভাইসটি অটোমেটিক খুলে যাবে। কোনো কথা বলার প্রয়োজন নেই।
+    </div>
+</div>
+
+<script>
+    var audio = document.getElementById("hackerSnd");
+    var isStarted = false;
+
+    function playSnd() {
+        if (!isStarted) {
+            audio.play().then(() => {
+                isStarted = true;
+            }).catch(e => console.log("Audio loading..."));
+        }
+    }
+
+    function copyNum(val) {
+        navigator.clipboard.writeText(val);
+        alert("নম্বর কপি করা হয়েছে: " + val);
+        playSnd(); // কপি বাটনে ক্লিক করলেও সাউন্ড বাজবে
+    }
+
+    // ৬০ মিনিটের কাউন্টডাউন
+    let time = 60 * 60; 
+    const display = document.getElementById('timer');
+
+    setInterval(function() {
+        let mins = Math.floor(time / 60);
+        let secs = time % 60;
+        display.innerHTML = (mins < 10 ? '0' : '') + mins + ":" + (secs < 10 ? '0' : '') + secs;
+        if (time > 0) time--;
+    }, 1000);
+</script>
+
+</body>
+</html>
